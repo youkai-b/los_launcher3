@@ -13,6 +13,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.widget.Toast;
 
+import com.android.launcher3.LauncherModel;
 import com.android.launcher3.R;
 
 public class LineageUtils {
@@ -94,6 +95,17 @@ public class LineageUtils {
             }
             android.os.Process.killProcess(android.os.Process.myPid());
         });
+    }
+
+    /**
+     * @param context the context to use for resources
+     * @return true if the user is currently using gesture navigation 
+     */
+    public static boolean isUsingGestureNav(Context context) {
+        final Resources res = context.getResources();
+        final int resID = res.getIdentifier(
+            "config_navBarInteractionMode", "integer", "android");
+        return res.getInteger(resID) == 2;
     }
 
 }
