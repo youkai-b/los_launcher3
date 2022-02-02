@@ -1,5 +1,6 @@
 package com.android.launcher3.lineage;
 
+import com.android.launcher3.LauncherPrefs;
 import static com.android.launcher3.util.Executors.MODEL_EXECUTOR;
 
 import android.app.KeyguardManager;
@@ -24,6 +25,7 @@ public class LineageUtils {
     public static final String LENS_SHARE_ACTIVITY = "com.google.android.apps.search.lens.LensShareEntryPointActivity";
     public static final String LENS_ACTIVITY = "com.google.android.apps.lens.MainActivity";
     public static final String LENS_URI = "google://lens";
+    public static final String KEY_DOCK_SEARCH = "pref_dock_search";
 
     public static boolean isPackageEnabled(Context context, String pkgName) {
         try {
@@ -106,6 +108,15 @@ public class LineageUtils {
         final int resID = res.getIdentifier(
             "config_navBarInteractionMode", "integer", "android");
         return res.getInteger(resID) == 2;
+    }
+
+    public static boolean showQSB(Context context) {
+        return isGSAEnabled(context) && isQSBEnabled(context);
+    }
+
+    private static boolean isQSBEnabled(Context context) {
+        SharedPreferences prefs = LauncherPrefs.getPrefs(context.getApplicationContext());
+        return prefs.getBoolean(KEY_DOCK_SEARCH, true);
     }
 
 }
