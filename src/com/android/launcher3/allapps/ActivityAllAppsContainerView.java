@@ -259,6 +259,7 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
         getContext().getTheme().resolveAttribute(android.R.attr.colorBackground, value, true);
         mBottomSheetBackgroundColor = value.data;
         updateBackground(mActivityContext.getDeviceProfile());
+        getSearchView().setBackgroundResource(R.drawable.bg_all_apps_searchbox_google_themed);
         mSearchUiManager.initializeSearch(this);
     }
 
@@ -636,7 +637,7 @@ public class ActivityAllAppsContainerView<T extends Context & ActivityContext>
             mTabsProtectionAlpha = tabsAlpha;
             invalidateHeader();
         }
-        getSearchView().setBackgroundResource(R.drawable.bg_all_apps_searchbox);
+        getSearchView().setBackgroundResource(R.drawable.bg_all_apps_searchbox_google_themed);
         if (mSearchUiManager.getEditText() == null) {
             return;
         }
