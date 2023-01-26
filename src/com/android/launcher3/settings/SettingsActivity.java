@@ -151,6 +151,7 @@ public class SettingsActivity extends CollapsingToolbarBaseActivity
     public void onSharedPreferenceChanged(SharedPreferences sharedPreferences, String key) {
         switch (key) {
             case LineageUtils.KEY_DOCK_SEARCH:
+            case LineageUtils.KEY_DOCK_MUSIC_SEARCH:
                 LauncherAppState.getInstanceNoCreate().setNeedsRestart();
                 break;
             default:

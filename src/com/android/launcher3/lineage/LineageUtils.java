@@ -26,6 +26,7 @@ public class LineageUtils {
     public static final String LENS_ACTIVITY = "com.google.android.apps.lens.MainActivity";
     public static final String LENS_URI = "google://lens";
     public static final String KEY_DOCK_SEARCH = "pref_dock_search";
+    public static final String KEY_DOCK_MUSIC_SEARCH = "pref_dock_music_search";
 
     public static boolean isPackageEnabled(Context context, String pkgName) {
         try {
@@ -119,4 +120,8 @@ public class LineageUtils {
         return prefs.getBoolean(KEY_DOCK_SEARCH, true);
     }
 
+    public static boolean isMusicSearchEnabled(Context context) {
+        SharedPreferences prefs = LauncherPrefs.getPrefs(context.getApplicationContext());
+        return prefs.getBoolean(KEY_DOCK_MUSIC_SEARCH, false);
+    }
 }
