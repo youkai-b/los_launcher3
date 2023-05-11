@@ -27,6 +27,7 @@ public class LineageUtils {
     public static final String LENS_URI = "google://lens";
     public static final String KEY_DOCK_SEARCH = "pref_dock_search";
     public static final String KEY_DOCK_MUSIC_SEARCH = "pref_dock_music_search";
+    public static final String KEY_FORCE_MONOCHROME_ICONS = "pref_forced_monochrome_icons";
 
     public static boolean isPackageEnabled(Context context, String pkgName) {
         try {
@@ -123,5 +124,10 @@ public class LineageUtils {
     public static boolean isMusicSearchEnabled(Context context) {
         SharedPreferences prefs = LauncherPrefs.getPrefs(context.getApplicationContext());
         return prefs.getBoolean(KEY_DOCK_MUSIC_SEARCH, false);
+    }
+
+    public static boolean enableMonoChromeThemedIcons(Context context) {
+    	SharedPreferences prefs = LauncherPrefs.getPrefs(context.getApplicationContext());
+    	return prefs.getBoolean(KEY_FORCE_MONOCHROME_ICONS, false);
     }
 }
