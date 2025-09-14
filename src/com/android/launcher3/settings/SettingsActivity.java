@@ -90,7 +90,6 @@ public class SettingsActivity extends CollapsingToolbarBaseActivity
     static final String EXTRA_FRAGMENT_ARGS = ":settings:fragment_args";
 
     private static final String KEY_MINUS_ONE = "pref_enable_minus_one";
-    private static final String SEARCH_PACKAGE = "com.google.android.googlequicksearchbox";
     public static final String KEY_TRUST_APPS = "pref_trust_apps";
 
     private static final String KEY_SUGGESTIONS = "pref_suggestions";
@@ -300,7 +299,7 @@ public class SettingsActivity extends CollapsingToolbarBaseActivity
                     return updateDeveloperOption();
 
                 case KEY_MINUS_ONE:
-                    return LineageUtils.isPackageEnabled(getActivity(), SEARCH_PACKAGE);
+                    LineageUtils.isGSAEnabled(getContext());
 
                 case KEY_TRUST_APPS:
                     preference.setOnPreferenceClickListener(p -> {

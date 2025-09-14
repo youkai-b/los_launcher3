@@ -51,7 +51,7 @@ import androidx.core.content.FileProvider;
 import com.android.internal.app.ChooserActivity;
 import com.android.internal.util.ScreenshotRequest;
 import com.android.launcher3.BuildConfig;
-import com.android.launcher3.Utilities;
+import com.android.launcher3.lineage.LineageUtils;
 import com.android.quickstep.SystemUiProxy;
 import com.android.systemui.shared.recents.model.Task;
 
@@ -322,7 +322,7 @@ public class ImageActionUtils {
                 new String[]{"image/png"}),
                 new ClipData.Item(uri));
         intent.setAction(Intent.ACTION_SEND)
-                .setComponent(new ComponentName(Utilities.GSA_PACKAGE, Utilities.LENS_SHARE_ACTIVITY))
+                .setComponent(new ComponentName(LineageUtils.GSA_PACKAGE, LineageUtils.LENS_SHARE_ACTIVITY))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
                 .addFlags(FLAG_GRANT_READ_URI_PERMISSION)
                 .setType("image/png")

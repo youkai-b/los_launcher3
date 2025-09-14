@@ -48,6 +48,7 @@ import com.android.launcher3.R;
 import com.android.launcher3.Utilities;
 import com.android.launcher3.config.FeatureFlags;
 import com.android.launcher3.graphics.FragmentWithPreview;
+import com.android.launcher3.lineage.LineageUtils;
 import com.android.launcher3.widget.util.WidgetSizes;
 
 /**
@@ -76,8 +77,8 @@ public class QsbContainerView extends FrameLayout {
             if (componentName != null) {
                 providerPkg = searchManager.getGlobalSearchActivity().getPackageName();
             }
-            if (providerPkg == null && Utilities.isGSAEnabled(context)) {
-                providerPkg = Utilities.GSA_PACKAGE;
+            if (providerPkg == null && LineageUtils.isGSAEnabled(context)) {
+                providerPkg = LineageUtils.GSA_PACKAGE;
             }
         }
         return providerPkg;

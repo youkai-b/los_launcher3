@@ -1,5 +1,7 @@
 package com.android.launcher3.lineage;
 
+import static com.android.launcher3.util.Executors.MODEL_EXECUTOR;
+
 import android.app.KeyguardManager;
 import android.content.Context;
 import android.content.pm.ApplicationInfo;
@@ -15,6 +17,12 @@ import com.android.launcher3.R;
 
 public class LineageUtils {
 
+    private static final long WAIT_BEFORE_RESTART = 250;
+    
+    public static final String GSA_PACKAGE = "com.google.android.googlequicksearchbox";
+    public static final String LENS_SHARE_ACTIVITY = "com.google.android.apps.search.lens.LensShareEntryPointActivity";
+    public static final String LENS_ACTIVITY = "com.google.android.apps.gsa.staticplugins.lens.LensActivity";
+
     public static boolean isPackageEnabled(Context context, String pkgName) {
         try {
             ApplicationInfo ai = context.getPackageManager().getApplicationInfo(pkgName, 0);
@@ -22,6 +30,10 @@ public class LineageUtils {
         } catch (PackageManager.NameNotFoundException e) {
             return false;
         }
+    }
+
+    public static boolean isGSAEnabled(Context context) {
+        return isPackageEnabled(context, GSA_PACKAGE);
     }
 
     /**
@@ -71,6 +83,16 @@ public class LineageUtils {
     public static boolean hasSecureKeyguard(Context context) {
         final KeyguardManager keyguardManager = context.getSystemService(KeyguardManager.class);
         return keyguardManager != null && keyguardManager.isKeyguardSecure();
+    }
+
+    public static void restart(final Context context) {
+        MODEL_EXECUTOR.execute(() -> {
+            try {
+                Thread.sleep(WAIT_BEFORE_RESTART);
+            } catch (Exception ignored) {
+            }
+            android.os.Process.killProcess(android.os.Process.myPid());
+        });
     }
 
 }
